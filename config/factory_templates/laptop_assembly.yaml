@@ -1,0 +1,215 @@
+factory_type: laptop_assembly
+display_name: 笔记本组装工厂
+description: 笔记本电脑NPI全流程工厂模板
+
+standard_lifecycle_weeks: 78
+
+project_types:
+  npi_import:
+    name: NPI导入
+    description: 新产品导入全流程（MRD→量产移交）
+    standard_phases:
+      - phase: 项目启动
+        tasks:
+          - name: MRD项目计划制定
+            duration_days: 5
+            resource: TPM经理
+          - name: 团队组建与角色分工
+            duration_days: 3
+            resource: TPM经理
+            depends_on: [MRD项目计划制定]
+          - name: PDx流程SS O/L制定
+            duration_days: 7
+            resource: TPM经理
+            depends_on: [MRD项目计划制定]
+
+      - phase: 工程准备
+        tasks:
+          - name: DFM/DFA评审
+            duration_days: 5
+            resource: ME工程师
+            depends_on: [团队组建与角色分工]
+          - name: 热设计评审
+            duration_days: 5
+            resource: Thermal工程师
+            depends_on: [团队组建与角色分工]
+          - name: EMC设计评审
+            duration_days: 3
+            resource: EE工程师
+            depends_on: [团队组建与角色分工]
+          - name: 治具设计方案
+            duration_days: 7
+            resource: 治具工程师
+            depends_on: [DFM/DFA评审]
+          - name: 测试方案制定
+            duration_days: 5
+            resource: 测试工程师
+            depends_on: [DFM/DFA评审, 热设计评审, EMC设计评审]
+          - name: SOP工艺文件编写
+            duration_days: 10
+            resource: 工艺工程师
+            depends_on: [DFM/DFA评审]
+          - name: BOM确认与物料长周期下单
+            duration_days: 5
+            resource: 物料计划
+            depends_on: [MRD项目计划制定]
+
+      - phase: 试产准备
+        tasks:
+          - name: 治具制作与验证
+            duration_days: 14
+            resource: 治具工程师
+            depends_on: [治具设计方案]
+          - name: 样品面板下单与跟进
+            duration_days: 21
+            resource: TPM
+            assignees: ["@TPM"]
+            depends_on: [BOM确认与物料长周期下单]
+          - name: 产线布局与工位规划
+            duration_days: 5
+            resource: IE工程师
+            depends_on: [SOP工艺文件编写, 治具设计方案]
+          - name: 测试设备校准与准备
+            duration_days: 5
+            resource: 测试工程师
+            depends_on: [测试方案制定]
+          - name: 物料齐套确认
+            duration_days: 3
+            resource: 物料计划
+            depends_on: [样品面板下单与跟进, BOM确认与物料长周期下单]
+
+      - phase: EVT试产
+        tasks:
+          - name: EVT试产执行
+            duration_days: 5
+            resource: TPM团队
+            assignees: ["@TPM", "@ME", "@EE"]
+            depends_on: [治具制作与验证, 物料齐套确认, 产线布局与工位规划, 测试设备校准与准备]
+          - name: EVT试产问题收集与分类
+            duration_days: 3
+            resource: TPM团队
+            depends_on: [EVT试产执行]
+          - name: EVT问题整改
+            duration_days: 7
+            resource: TPM团队
+            depends_on: [EVT试产问题收集与分类]
+
+      - phase: DVT设计验证
+        tasks:
+          - name: DVT验证测试
+            duration_days: 7
+            resource: 测试工程师
+            depends_on: [EVT问题整改]
+          - name: 可靠性测试（温湿度/振动/跌落）
+            duration_days: 14
+            resource: 可靠性实验室
+            depends_on: [EVT问题整改]
+          - name: DVT问题分析与整改
+            duration_days: 7
+            resource: TPM团队
+            depends_on: [DVT验证测试, 可靠性测试（温湿度/振动/跌落）]
+          - name: 机械变更确认（如有）
+            duration_days: 5
+            resource: ME工程师
+            assignees: ["@ME"]
+            depends_on: [DVT问题分析与整改]
+
+      - phase: PVT小批量
+        tasks:
+          - name: PVT小批量试产
+            duration_days: 5
+            resource: TPM团队
+            assignees: ["@TPM"]
+            depends_on: [DVT问题分析与整改, 机械变更确认（如有）]
+          - name: PVT产线能力验证
+            duration_days: 5
+            resource: IE工程师
+            depends_on: [PVT小批量试产]
+          - name: PVT问题整改
+            duration_days: 5
+            resource: TPM团队
+            depends_on: [PVT小批量试产, PVT产线能力验证]
+
+      - phase: 量产爬坡
+        tasks:
+          - name: 产能爬坡计划制定
+            duration_days: 3
+            resource: TPM经理
+            depends_on: [PVT问题整改]
+          - name: 产能爬坡执行
+            duration_days: 14
+            resource: 生产团队
+            depends_on: [产能爬坡计划制定]
+          - name: 量产质量指标验证
+            duration_days: 7
+            resource: 质量工程师
+            depends_on: [产能爬坡执行]
+
+      - phase: 量产移交
+        tasks:
+          - name: 量产SOP终版确认
+            duration_days: 3
+            resource: 工艺工程师
+            depends_on: [产能爬坡执行]
+          - name: 量产移交评审
+            duration_days: 3
+            resource: TPM经理
+            depends_on: [量产SOP终版确认, 量产质量指标验证]
+
+  ecn_change:
+    name: ECN工程变更
+    description: 产品设计变更执行流程
+    standard_phases:
+      - phase: 变更评审
+        tasks:
+          - name: ECN变更影响评估
+            duration_days: 3
+            resource: TPM
+          - name: 变更方案评审
+            duration_days: 2
+            resource: TPM经理
+
+      - phase: 变更执行
+        tasks:
+          - name: 治具/工装修改
+            duration_days: 7
+            resource: 治具工程师
+          - name: SOP更新
+            duration_days: 3
+            resource: 工艺工程师
+          - name: 物料变更执行
+            duration_days: 5
+            resource: 物料计划
+
+      - phase: 验证
+        tasks:
+          - name: 变更验证测试
+            duration_days: 5
+            resource: 测试工程师
+          - name: 量产确认
+            duration_days: 3
+            resource: TPM经理
+
+standard_roles:
+  - id: tpm_operator
+    name: TPM操作员
+    description: 日常排程和任务执行
+  - id: tpm_manager
+    name: TPM经理
+    description: 团队管理和关键决策
+  - id: admin
+    name: 系统管理员
+    description: 系统配置和用户管理
+  - id: process_engineer
+    name: 工艺工程师
+    description: SOP编写和工艺优化
+  - id: quality_engineer
+    name: 质量工程师
+    description: 质量检验和指标管理
+  - id: ie_engineer
+    name: IE工程师
+    description: 产线布局和效率优化
+
+recommended_plugins:
+  - lenovo-mes
+  - dingtalk

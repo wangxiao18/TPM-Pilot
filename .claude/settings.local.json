@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(docker:*)",
+      "*"
+    ],
+    "defaultMode": "bypassPermissions"
+  },
+  "allowDangerousSkipPermissions": true,
+  "permissionMode": "bypassPermissions"
+}

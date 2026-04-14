@@ -1,0 +1,32 @@
+plugin_id: lenovo-mes
+name: 联想MES系统对接
+version: 1.0.0
+description: 对接联想工厂MES系统，拉取生产计划、设备状态、工单进度等数据
+author: TPM-Pilot Team
+factory_types:
+  - laptop_assembly
+config_schema:
+  mes_api_url:
+    type: string
+    label: MES API地址
+    required: true
+    placeholder: "https://mes.lenovo.com/api"
+  mes_api_key:
+    type: string
+    label: MES API Key
+    required: true
+    secret: true
+  factory_code:
+    type: string
+    label: 工厂编码
+    required: true
+    placeholder: "HEF-01"
+  sync_interval_minutes:
+    type: integer
+    label: 数据同步间隔(分钟)
+    default: 30
+provides:
+  - data_source
+  - equipment_status
+  - production_orders
+  - material_plan

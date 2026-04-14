@@ -1,0 +1,22 @@
+# Plugin Development Template
+# Copy this directory to create a new plugin
+
+plugin_id: your-plugin-id
+name: 插件显示名称
+version: 1.0.0
+description: 插件功能描述
+author: Your Name
+factory_types:
+  - laptop_assembly
+config_schema:
+  api_url:
+    type: string
+    label: API地址
+    required: true
+  api_key:
+    type: string
+    label: API Key
+    required: true
+    secret: true
+provides:
+  - data_source

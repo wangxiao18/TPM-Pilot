@@ -1,0 +1,28 @@
+# Factory Template Template
+# Copy this file and customize for new factory types
+
+factory_type: YOUR_FACTORY_TYPE
+display_name: "工厂类型显示名称"
+description: "工厂类型描述"
+
+standard_lifecycle_weeks: 78
+
+project_types:
+  example_project:
+    name: 示例项目类型
+    description: 示例描述
+    standard_phases:
+      - phase: 阶段一
+        tasks:
+          - name: 任务名称
+            duration_days: 5
+            resource: 所需资源/岗位
+            assignees: ["@TPM"]
+            depends_on: []  # 前置任务ID列表
+
+standard_roles:
+  - id: operator
+    name: 操作员
+    description: 描述
+
+recommended_plugins: []
